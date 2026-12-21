@@ -1,0 +1,57 @@
+name: 管理工具
+on:
+  workflow_dispatch:
+    inputs:
+      tool:
+        description: 選擇要下架的工具（公開網址也會移除）
+        required: true
+        type: choice
+        options:
+          - minimum-price
+          - photo-date
+          - markdown-slides
+          - csv-check
+          - checkout-check
+          - pdf-limit
+          - invoice-date
+          - price-diff
+          - duplicate-transactions
+          - pdf-chapters
+          - pdf-contents
+          - subtitle-cuts
+          - bib-extract
+          - expense-sheet
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: toolbox-pages
+  cancel-in-progress: false
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: 移除工具頁和首頁入口
+        env:
+          TOOL: ${{ inputs.tool }}
+        run: |
+          python3 .github/remove-tool.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m "Unpublish tool: $TOOL"
+          git push
+      - name: 準備網站檔案
+        run: |
+          mkdir /tmp/site
+          cp index.html /tmp/site/
+          for directory in */; do cp -r "$directory" /tmp/site/; done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/site
+      - uses: actions/deploy-pages@v4
