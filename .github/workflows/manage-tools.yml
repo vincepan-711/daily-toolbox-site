@@ -2,6 +2,12 @@ name: 管理工具
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: 預覽只測試下架。確認下架會更新正式網站。
+        required: true
+        type: choice
+        default: preview
+        options: [preview, remove, publish]
       tool:
         description: 選擇要下架的工具（公開網址也會移除）
         required: true
@@ -37,21 +43,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 移除工具頁和首頁入口
+        if: inputs.mode != 'publish'
         env:
+          MODE: ${{ inputs.mode }}
           TOOL: ${{ inputs.tool }}
         run: |
           python3 .github/remove-tool.py
+          if [ "$MODE" = preview ]; then git diff --stat; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           git commit -m "Unpublish tool: $TOOL"
           git push
       - name: 準備網站檔案
+        if: inputs.mode != 'preview'
         run: |
           mkdir /tmp/site
           cp index.html /tmp/site/
           for directory in */; do cp -r "$directory" /tmp/site/; done
       - uses: actions/upload-pages-artifact@v3
+        if: inputs.mode != 'preview'
         with:
           path: /tmp/site
       - uses: actions/deploy-pages@v4
+        if: inputs.mode != 'preview'

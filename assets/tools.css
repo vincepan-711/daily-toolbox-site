@@ -8,3 +8,6 @@ button {justify-self:start;background:#126650;color:white;padding:.65rem 1.2rem;
 button:disabled {opacity:.6}
 #result {white-space:pre-wrap;overflow-wrap:anywhere}
 footer {margin-top:2rem}
+@media print {
+  header, form, footer, button, main > .hint {display:none}
+}
