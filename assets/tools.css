@@ -1,0 +1,10 @@
+form {display:grid;gap:1rem;max-width:42rem;margin:1.5rem 0}
+label {display:grid;gap:.4rem;font-weight:600}
+input,textarea,button {font:inherit;min-width:0}
+input:not([type=checkbox]),textarea {width:100%;padding:.65rem;border:1px solid #829e93;border-radius:.35rem}
+input[type=color] {width:5rem;height:3rem}
+label:has(input[type=checkbox]) {display:flex;gap:.65rem}
+button {justify-self:start;background:#126650;color:white;padding:.65rem 1.2rem;border:0;border-radius:.35rem}
+button:disabled {opacity:.6}
+#result {white-space:pre-wrap;overflow-wrap:anywhere}
+footer {margin-top:2rem}
