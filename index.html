@@ -21,22 +21,33 @@
     .empty { font-weight: 600; font-size: 1.15rem; margin: 0; }
     .hint { margin: .6rem 0 0; line-height: 1.7; color: #476059; }
     a:focus-visible { outline: 3px solid #087756; outline-offset: .25rem; }
+    #tool-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+    .sort-note {color:#476059;margin:0 0 1rem}
+    .catalog {display:flex;flex-direction:column;gap:.5rem;padding:1.35rem;color:inherit;text-decoration:none;border:1px solid #cfddd5;border-top:3px solid #126650;border-radius:.6rem}
+    .catalog:hover {background:#eff7f3}
+    .catalog strong {font-size:1.2rem}
+    .catalog .hint {margin:0}
+    .catalog small {margin-top:auto;padding-top:1rem;color:#426557;font-variant-numeric:tabular-nums}
   </style>
 </head>
 <body>
   <header><div class="wrap bar"><a class="brand" href="./"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>日常工具箱</a></div></header>
   <main class="wrap">
     <h1>所有工具</h1>
-    <a class="catalog" style="display:block;color:inherit;text-decoration:none" href="./minimum-price/">
+    <p class="sort-note">依累計到訪次數排序</p><div id="tool-grid">
+<a class="catalog" data-visits="2" href="./minimum-price/">
       <strong>商品最低售價試算</strong>
       <p class="hint">算出扣除平台抽成後的打平售價，以及達到目標利潤的最低售價。</p>
-    </a>
-<a class="catalog" style="display:block;color:inherit;text-decoration:none" href="./csv-check/"><strong>商品 CSV 對帳</strong><p class="hint">找出交易明細有出現、商品主檔找不到的商品代碼。</p></a>
-<a class="catalog" style="display:block;color:inherit;text-decoration:none" href="./checkout-check/"><strong>配送與自取規則試算</strong><p class="hint">測試購物車有無地址、配送可用及自取可用時的預設選項。這是規則模擬，無須連接商店。</p></a>
-<a class="catalog" style="display:block;color:inherit;text-decoration:none" href="./photo-date/"><strong>照片時間核對</strong><p class="hint">比較 JPG 的 EXIF 拍攝時間與 Google Takeout JSON 的拍攝時間。</p></a>
-<a class="catalog" style="display:block;color:inherit;text-decoration:none" href="./pdf-limit/"><strong>PDF 壓到指定 KB</strong><p class="hint">適合掃描文件。輸出為影像版 PDF，文字搜尋、連結和表單功能會消失。</p></a>
-<a class="catalog" style="display:block;color:inherit;text-decoration:none" href="./invoice-date/"><strong>發票日期核對</strong><p class="hint">貼上帳單文字，找出日期並列出所在行，方便核對開立日與帳期。</p></a>
-<a class="catalog" style="display:block;color:inherit;text-decoration:none" href="./markdown-slides/"><strong>Markdown 轉 PowerPoint</strong><p class="hint">以 # 標題分投影片，支援純文字和項目符號。可選標題色，輸出可編輯的 PPTX。</p></a>
+    <small>到訪 2 次</small></a>
+<a class="catalog" data-visits="1" href="./photo-date/"><strong>照片時間核對</strong><p class="hint">比較 JPG 的 EXIF 拍攝時間與 Google Takeout JSON 的拍攝時間。</p><small>到訪 1 次</small></a>
+<a class="catalog" data-visits="1" href="./markdown-slides/"><strong>Markdown 轉 PowerPoint</strong><p class="hint">以 # 標題分投影片，支援純文字和項目符號。可選標題色，輸出可編輯的 PPTX。</p><small>到訪 1 次</small></a>
+<a class="catalog" data-visits="0" href="./csv-check/"><strong>商品 CSV 對帳</strong><p class="hint">找出交易明細有出現、商品主檔找不到的商品代碼。</p><small>到訪 0 次</small></a>
+<a class="catalog" data-visits="0" href="./checkout-check/"><strong>配送與自取規則試算</strong><p class="hint">測試購物車有無地址、配送可用及自取可用時的預設選項。這是規則模擬，無須連接商店。</p><small>到訪 0 次</small></a>
+<a class="catalog" data-visits="0" href="./pdf-limit/"><strong>PDF 壓到指定 KB</strong><p class="hint">適合掃描文件。輸出為影像版 PDF，文字搜尋、連結和表單功能會消失。</p><small>到訪 0 次</small></a>
+<a class="catalog" data-visits="0" href="./invoice-date/"><strong>發票日期核對</strong><p class="hint">貼上帳單文字，找出日期並列出所在行，方便核對開立日與帳期。</p><small>到訪 0 次</small></a>
+</div>
+
   </main>
+<script src="./assets/ranking.js"></script>
 </body>
 </html>
